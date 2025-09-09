@@ -1,0 +1,83 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-4">
+    <h1>Encuentra tu Próxima Oportunidad</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item"><a routerLink="/cliente/dashboard">Mi Espacio</a></li>
+        <li class="breadcrumb-item active">Buscar Vacantes</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body p-3">
+      <form [formGroup]="searchForm" class="row g-3 align-items-end">
+        <div class="col-md-5">
+          <label for="q_search" class="form-label">Palabra Clave (Título, descripción)</label>
+          <input type="text" id="q_search" formControlName="q" class="form-control" placeholder="Ej: Desarrollador Angular, Ventas...">
+        </div>
+        <div class="col-md-4">
+          <label for="categoriaId_search" class="form-label">Categoría</label>
+          <select id="categoriaId_search" formControlName="categoriaId" class="form-select">
+            <option [ngValue]="null">Todas las categorías</option>
+            <option *ngFor="let cat of categorias$ | async" [ngValue]="cat.id_categoria">{{ cat.nombre }}</option>
+          </select>
+        </div>
+        <div class="col-md-3 d-flex justify-content-end gap-2">
+          <button type="button" (click)="resetFilters()" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-clockwise"></i> Limpiar
+          </button>
+          </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div *ngIf="isLoading()" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Buscando...</span></div>
+    <p class="mt-2">Buscando vacantes...</p>
+  </div>
+
+  <div *ngIf="errorCarga()" class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorCarga() }}
+  </div>
+
+  <div *ngIf="noResultados() && !isLoading() && !errorCarga()" class="alert alert-info text-center" role="alert">
+    <i class="bi bi-binoculars-fill fs-3 d-block mb-2"></i>
+    No se encontraron vacantes con los criterios de búsqueda actuales. Intenta con otros filtros.
+  </div>
+
+  <div *ngIf="!isLoading() && vacantes().length > 0" class="row">
+    <div *ngFor="let vacante of vacantes()" class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100 shadow-sm vacante-card">
+        <div class="card-header bg-light fw-bold text-truncate" title="{{ vacante.empresa?.nombre_empresa || 'Empresa Confidencial' }}">
+            <i class="bi bi-building me-1"></i> {{ vacante.empresa?.nombre_empresa || 'Empresa Confidencial' }}
+        </div>
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-primary mb-1">{{ vacante.nombre }}</h5>
+          <p class="text-muted small mb-2">
+            <i class="bi bi-tag-fill me-1"></i>{{ vacante.categoria?.nombre || 'Categoría no especificada' }}
+          </p>
+          <p class="card-text small text-muted mb-1">
+            <i class="bi bi-calendar-event me-1"></i>Publicada: {{ vacante.fecha | date:'dd/MM/yyyy':'es-ES' }}
+          </p>
+          <p class="card-text fw-semibold mb-2">
+            <i class="bi bi-cash-coin me-1"></i>Salario: {{ vacante.salario | currency:'EUR':'symbol':'1.0-0':'es-ES' }}
+          </p>
+          <p class="card-text flex-grow-1 small" style="max-height: 80px; overflow-y: auto;">
+            {{ vacante.descripcion.substring(0, 100) }}{{ vacante.descripcion.length > 100 ? '...' : '' }}
+          </p>
+          <div class="mt-auto text-end">
+            <a [routerLink]="['/cliente/vacantes', vacante.id_vacante]" class="btn btn-sm btn-primary">
+              Ver Detalles y Postular <i class="bi bi-arrow-right-circle-fill ms-1"></i>
+            </a>
+          </div>
+        </div>
+        <div *ngIf="vacante.destacado === 1" class="position-absolute top-0 start-0 m-2">
+            <span class="badge bg-warning text-dark p-2 shadow-sm"><i class="bi bi-star-fill me-1"></i>DESTACADA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>

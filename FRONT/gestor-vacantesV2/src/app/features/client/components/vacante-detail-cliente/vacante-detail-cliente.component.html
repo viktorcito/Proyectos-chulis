@@ -1,0 +1,79 @@
+<div class="container mt-4">
+  <div *ngIf="isLoading()" class="text-center my-5">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Cargando detalle...</span>
+    </div>
+  </div>
+
+  <div *ngIf="errorCarga()" class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorCarga() }}
+    <div class="mt-2">
+      <a routerLink="/cliente/vacantes/buscar" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left-circle"></i> Volver a la búsqueda
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading() && vacante() as vac" class="vacante-detalle-container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item"><a routerLink="/cliente/vacantes/buscar">Buscar Vacantes</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ vac.nombre }}</li>
+      </ol>
+    </nav>
+
+    <div class="card shadow-lg">
+      <div class="card-header bg-primary text-white">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2 class="mb-0 h3">{{ vac.nombre }}</h2>
+          <span *ngIf="vac.destacado === 1" class="badge bg-warning text-dark p-2"><i class="bi bi-star-fill"></i> DESTACADA</span>
+        </div>
+        <p class="mb-0 small" *ngIf="vac.empresa">
+          <i class="bi bi-building"></i> {{ vac.empresa.nombre_empresa }}
+        </p>
+      </div>
+      <div class="card-body p-4">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <p><strong><i class="bi bi-tag-fill"></i> Categoría:</strong> {{ vac.categoria?.nombre || 'No especificada' }}</p>
+            <p><strong><i class="bi bi-calendar-event"></i> Fecha de Publicación:</strong> {{ vac.fecha | date:'dd MMMM yyyy':'es-ES' }}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong><i class="bi bi-cash-coin"></i> Salario (aprox.):</strong> {{ vac.salario | currency:'EUR':'symbol':'1.0-0':'es-ES' }}</p>
+            <p><strong><i class="bi bi-patch-check-fill"></i> Estado:</strong> <span class="badge" [ngClass]="vac.estatus === 'CREADA' ? 'bg-success' : 'bg-secondary'">{{ vac.estatus }}</span></p>
+          </div>
+        </div>
+
+        <h4 class="mt-4 mb-2 section-title">Descripción del Puesto</h4>
+        <p class="text-justify pre-wrap">{{ vac.descripcion }}</p>
+
+        <h4 class="mt-4 mb-2 section-title">Requisitos y Detalles Adicionales</h4>
+        <p class="text-justify pre-wrap">{{ vac.detalles }}</p>
+
+        <hr class="my-4">
+        <div class="text-center">
+          <div *ngIf="authService.isAuthenticated() && authService.currentUser()?.rol === 'CLIENTE'; else loginPrompt">
+            <button *ngIf="!yaPostulado() && vac.estatus === 'CREADA'"
+                    (click)="navegarAPostulacion()"
+                    class="btn btn-success btn-lg shadow">
+              <i class="bi bi-send-check-fill me-2"></i>Postularme a esta vacante
+            </button>
+            <div *ngIf="yaPostulado()" class="alert alert-info d-inline-block">
+              <i class="bi bi-info-circle-fill me-2"></i>Ya te has postulado a esta vacante.
+              <a routerLink="/cliente/mis-solicitudes" [queryParams]="{solicitudId: miSolicitudId()}" class="alert-link ms-1">Ver mi solicitud</a>.
+            </div>
+            <div *ngIf="vac.estatus !== 'CREADA' && !yaPostulado()" class="alert alert-warning d-inline-block">
+              <i class="bi bi-exclamation-circle-fill me-2"></i>Esta vacante no está disponible para postulación (Estado: {{vac.estatus}}).
+            </div>
+          </div>
+          <ng-template #loginPrompt>
+            <div class="alert alert-light border">
+                <p class="mb-1">Para postularte, por favor <a routerLink="/auth/login" [queryParams]="{returnUrl: router.url}" class="fw-bold">inicia sesión</a> o <a routerLink="/auth/register" class="fw-bold">regístrate</a> como candidato.</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

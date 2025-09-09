@@ -1,0 +1,13 @@
+// Reutiliza estilos de pagetitle, breadcrumb, card-title si los tienes centralizados o cópialos aquí.
+.form-check-lg .form-check-input {
+    width: 2.5em;
+    height: 1.25em;
+    margin-top: 0.4em;
+}
+.form-check-lg .form-check-label {
+    padding-left: 0.5em;
+    font-size: 1rem; // Ajusta según sea necesario
+}
+.input-group-lg .form-control, .input-group-lg .input-group-text {
+    font-size: 1rem; // Para que coincida con otros form-control-lg
+}

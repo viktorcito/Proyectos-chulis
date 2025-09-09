@@ -1,0 +1,25 @@
+.form-label span.text-danger {
+  font-size: 0.9em;
+}
+
+.pagetitle h1 {
+  font-size: 24px;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: #012970;
+}
+.breadcrumb {
+  font-size: 14px;
+  color: #899bbd;
+  .breadcrumb-item a {
+    color: #899bbd;
+    transition: 0.3s;
+    &:hover {
+      color: #51678f;
+    }
+  }
+  .active {
+    color: #51678f; // Un color que indique la página actual en el breadcrumb
+    font-weight: 600;
+  }
+}

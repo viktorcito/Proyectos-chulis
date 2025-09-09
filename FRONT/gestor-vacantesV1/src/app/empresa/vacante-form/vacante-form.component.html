@@ -1,0 +1,57 @@
+<!-- src/app/empresa/vacante-form/vacante-form.component.html -->
+<div class="container py-4">
+  <h2>Nueva Vacante</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="mb-3">
+      <label class="form-label">Título</label>
+      <input formControlName="nombre" class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Descripción</label>
+      <textarea formControlName="descripcion" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Fecha</label>
+      <input type="date" formControlName="fecha" class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Salario</label>
+      <input type="number" formControlName="salario" class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Categoría</label>
+      <select formControlName="categoriaId" class="form-select">
+        <option [value]="c.idCategoria" *ngFor="let c of categorias$ | async">
+          {{c.nombre}}
+        </option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Empresa (ID)</label>
+      <input type="number" formControlName="empresaId" class="form-control"/>
+    </div>
+
+    <div class="form-check mb-3">
+      <input type="checkbox" formControlName="destacado" class="form-check-input"/>
+      <label class="form-check-label">Destacado</label>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Imagen (ruta)</label>
+      <input formControlName="imagen" class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Detalles</label>
+      <textarea formControlName="detalles" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-success" [disabled]="form.invalid">Crear</button>
+  </form>
+</div>

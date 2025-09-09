@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Lista de Categorías</h2>
+    <a routerLink="/admin/categorias/nueva" class="btn btn-primary">
+      <i class="bi bi-plus-circle-fill me-2"></i>Nueva Categoría
+    </a>
+  </div>
+
+  <div *ngIf="isLoading()" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-2">Cargando categorías...</p>
+  </div>
+
+  <div *ngIf="errorCarga()" class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorCarga() }}
+    <button type="button" class="btn-close float-end" (click)="errorCarga.set(null)" aria-label="Close"></button>
+  </div>
+
+
+  <div *ngIf="!isLoading() && !errorCarga() && categorias().length === 0" class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle-fill me-2"></i> No hay categorías registradas. Comience creando una nueva.
+  </div>
+
+  <div *ngIf="!isLoading() && categorias().length > 0" class="card shadow-sm">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Descripción</th>
+              <th scope="col" class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let categoria of categorias()">
+              <th scope="row">{{ categoria.id_categoria }}</th>
+              <td>{{ categoria.nombre }}</td>
+              <td>{{ categoria.descripcion || '-' }}</td>
+              <td class="text-end">
+                <a [routerLink]="['/admin/categorias/editar', categoria.id_categoria]" class="btn btn-sm btn-outline-secondary me-2" title="Editar">
+                  <i class="bi bi-pencil-fill"></i>
+                </a>
+                <button type="button" (click)="deleteCategoria(categoria.id_categoria)" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                  <i class="bi bi-trash3-fill"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

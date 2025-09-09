@@ -1,0 +1,82 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7 col-xl-6">
+      <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header bg-success text-white text-center py-3">
+          <h3 class="fw-light my-0">Registro de Nuevo Usuario (Cliente)</h3>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="row">
+              <div class="col-md-6 mb-3 form-floating">
+                <input type="text" id="nombre" formControlName="nombre" class="form-control" placeholder="Nombre"
+                       [ngClass]="{ 'is-invalid': nombre?.invalid && (nombre?.dirty || nombre?.touched) }">
+                <label for="nombre" class="ms-2">Nombre</label> <div *ngIf="nombre?.invalid && (nombre?.dirty || nombre?.touched)" class="invalid-feedback">
+                  <div *ngIf="nombre?.errors?.['required']">El nombre es requerido.</div>
+                  <div *ngIf="nombre?.errors?.['minlength']">Mínimo 2 caracteres.</div>
+                   <div *ngIf="nombre?.errors?.['maxlength']">Máximo 45 caracteres.</div>
+                </div>
+              </div>
+              <div class="col-md-6 mb-3 form-floating">
+                <input type="text" id="apellidos" formControlName="apellidos" class="form-control" placeholder="Apellidos"
+                       [ngClass]="{ 'is-invalid': apellidos?.invalid && (apellidos?.dirty || apellidos?.touched) }">
+                <label for="apellidos" class="ms-2">Apellidos</label>
+                <div *ngIf="apellidos?.invalid && (apellidos?.dirty || apellidos?.touched)" class="invalid-feedback">
+                  <div *ngIf="apellidos?.errors?.['required']">Los apellidos son requeridos.</div>
+                  <div *ngIf="apellidos?.errors?.['minlength']">Mínimo 2 caracteres.</div>
+                  <div *ngIf="apellidos?.errors?.['maxlength']">Máximo 100 caracteres.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="email" id="email" formControlName="email" class="form-control" placeholder="name@example.com"
+                     [ngClass]="{ 'is-invalid': email?.invalid && (email?.dirty || email?.touched) }">
+              <label for="email">Correo Electrónico</label>
+              <div *ngIf="email?.invalid && (email?.dirty || email?.touched)" class="invalid-feedback">
+                <div *ngIf="email?.errors?.['required']">El correo es requerido.</div>
+                <div *ngIf="email?.errors?.['email']">Formato de correo inválido.</div>
+                 <div *ngIf="email?.errors?.['maxlength']">Máximo 45 caracteres.</div>
+              </div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="password" id="password_var_id_reg" formControlName="password_var" class="form-control" placeholder="Contraseña"
+                     [ngClass]="{ 'is-invalid': password_var_getter?.invalid && (password_var_getter?.dirty || password_var_getter?.touched) }">
+              <label for="password_var_id_reg">Contraseña</label>
+              <div *ngIf="password_var_getter?.invalid && (password_var_getter?.dirty || password_var_getter?.touched)" class="invalid-feedback">
+                <div *ngIf="password_var_getter?.errors?.['required']">La contraseña es requerida.</div>
+                <div *ngIf="password_var_getter?.errors?.['minlength']">Mínimo 6 caracteres.</div>
+                <div *ngIf="password_var_getter?.errors?.['maxlength']">Máximo 100 caracteres.</div>
+              </div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control" placeholder="Confirmar Contraseña"
+                     [ngClass]="{ 'is-invalid': (confirmPassword?.invalid || registerForm.errors?.['mismatch']) && (confirmPassword?.dirty || confirmPassword?.touched) }">
+              <label for="confirmPassword">Confirmar Contraseña</label>
+              <div *ngIf="(confirmPassword?.invalid || registerForm.errors?.['mismatch']) && (confirmPassword?.dirty || confirmPassword?.touched)" class="invalid-feedback">
+                <div *ngIf="confirmPassword?.errors?.['required']">Confirmar contraseña es requerido.</div>
+                <div *ngIf="registerForm.errors?.['mismatch'] && !confirmPassword?.errors?.['required']">Las contraseñas no coinciden.</div>
+              </div>
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger mt-3 py-2 fade show" role="alert">
+              {{ errorMessage }}
+            </div>
+
+            <div class="d-grid mt-4 mb-0">
+              <button type="submit" class="btn btn-success btn-lg fw-semibold" [disabled]="isLoading || registerForm.invalid">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                {{ isLoading ? 'Registrando...' : 'Registrarme' }}
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center py-3">
+          <div class="small">¿Ya tienes cuenta? <a routerLink="/auth/login" class="fw-medium">Inicia sesión aquí</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

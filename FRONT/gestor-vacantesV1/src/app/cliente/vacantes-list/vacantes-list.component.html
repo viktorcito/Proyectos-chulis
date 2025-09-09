@@ -1,0 +1,25 @@
+<!-- src/app/cliente/vacantes-list/vacantes-list.component.html -->
+<div class="container py-4">
+  <h2>Vacantes Disponibles</h2>
+  <ng-container *ngIf="vacantes$ | async as vacantes; else loading">
+    <div *ngIf="vacantes.length; else noData">
+      <div *ngFor="let v of vacantes" class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">{{ v.nombre }}</h5>
+          <p class="card-text">{{ v.descripcion }}</p>
+          <p class="text-muted">Salario: {{ v.salario | currency:'EUR' }}</p>
+          <a [routerLink]="['/cliente/solicitar', v.idVacante]" class="btn btn-primary">
+            Postular
+          </a>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #loading>
+    <p>Cargando vacantes…</p>
+  </ng-template>
+  <ng-template #noData>
+    <p>No hay vacantes disponibles.</p>
+  </ng-template>
+</div>

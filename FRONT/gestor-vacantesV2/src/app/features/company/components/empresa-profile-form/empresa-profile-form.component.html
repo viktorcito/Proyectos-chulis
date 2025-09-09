@@ -1,0 +1,86 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-3">
+    <h1>Editar Perfil de Empresa</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item"><a routerLink="/empresa/dashboard">Empresa</a></li>
+        <li class="breadcrumb-item active">Editar Perfil</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <div *ngIf="isLoading()" class="text-center my-5">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 fs-5">Cargando perfil de la empresa...</p>
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading() && empresaOriginal" novalidate>
+        <h5 class="card-title pb-2">Información de la Empresa</h5>
+        <div class="row">
+          <div class="col-md-8 mb-3">
+            <label for="nombre_empresa" class="form-label">Nombre de la Empresa <span class="text-danger">*</span></label>
+            <input type="text" id="nombre_empresa" formControlName="nombre_empresa" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': nombre_empresa?.invalid && (nombre_empresa?.dirty || nombre_empresa?.touched) }">
+            <div *ngIf="nombre_empresa?.invalid && (nombre_empresa?.dirty || nombre_empresa?.touched)" class="invalid-feedback">
+              <div *ngIf="nombre_empresa?.errors?.['required']">El nombre es requerido.</div>
+              <div *ngIf="nombre_empresa?.errors?.['minlength']">Mínimo 3 caracteres.</div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="cif" class="form-label">CIF/NIF (No editable)</label>
+            <input type="text" id="cif" formControlName="cif" class="form-control form-control-lg" readonly>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="direccion_fiscal" class="form-label">Dirección Fiscal</label>
+          <input type="text" id="direccion_fiscal" formControlName="direccion_fiscal" class="form-control"
+                 [ngClass]="{ 'is-invalid': direccion_fiscal?.invalid && (direccion_fiscal?.dirty || direccion_fiscal?.touched) }">
+           <div *ngIf="direccion_fiscal?.invalid && (direccion_fiscal?.dirty || direccion_fiscal?.touched)" class="invalid-feedback">
+              <div *ngIf="direccion_fiscal?.errors?.['maxlength']">Máximo 100 caracteres.</div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="pais" class="form-label">País</label>
+          <input type="text" id="pais" formControlName="pais" class="form-control"
+                [ngClass]="{ 'is-invalid': pais?.invalid && (pais?.dirty || pais?.touched) }">
+          <div *ngIf="pais?.invalid && (pais?.dirty || pais?.touched)" class="invalid-feedback">
+            <div *ngIf="pais?.errors?.['maxlength']">Máximo 45 caracteres.</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="email_contacto_informativo" class="form-label">Email de Contacto Principal (Usuario Asociado)</label>
+            <input type="email" id="email_contacto_informativo" formControlName="email_contacto_informativo" class="form-control" readonly>
+            <div class="form-text">Este es el email del usuario principal de la empresa. No se puede modificar desde esta pantalla.</div>
+        </div>
+
+
+        <div *ngIf="errorMessage()" class="alert alert-danger" role="alert">
+            {{ errorMessage() }}
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" routerLink="/empresa/dashboard" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-x-circle me-2"></i>Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="profileForm.invalid || isSaving()">
+            <span *ngIf="isSaving()" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <i *ngIf="!isSaving()" class="bi bi-check-circle-fill me-2"></i>
+            {{ isSaving() ? 'Guardando Cambios...' : 'Guardar Cambios' }}
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="!isLoading() && !empresaOriginal && !errorMessage()" class="alert alert-warning" role="alert">
+        No se pudo cargar la información del perfil de la empresa.
+      </div>
+    </div>
+  </div>
+</div>

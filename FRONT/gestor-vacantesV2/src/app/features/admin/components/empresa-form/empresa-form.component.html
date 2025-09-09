@@ -1,0 +1,128 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-3">
+    <h1>{{ pageTitle() }}</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item"><a routerLink="/admin">Admin</a></li>
+        <li class="breadcrumb-item"><a routerLink="/admin/empresas">Empresas</a></li>
+        <li class="breadcrumb-item active">{{ isEditMode ? 'Editar' : 'Nueva' }}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <div *ngIf="isLoading() && isEditMode" class="text-center my-5"> <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 fs-5">Cargando datos de la empresa...</p>
+      </div>
+
+      <form [formGroup]="empresaForm" (ngSubmit)="onSubmit()" *ngIf="!(isLoading() && isEditMode)" novalidate>
+        <h5 class="card-title pb-2">Datos de la Empresa</h5>
+        <div class="row">
+          <div class="col-md-8 mb-3">
+            <label for="nombre_empresa" class="form-label">Nombre de la Empresa <span class="text-danger">*</span></label>
+            <input type="text" id="nombre_empresa" formControlName="nombre_empresa" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': nombre_empresa?.invalid && (nombre_empresa?.dirty || nombre_empresa?.touched) }">
+            <div *ngIf="nombre_empresa?.invalid && (nombre_empresa?.dirty || nombre_empresa?.touched)" class="invalid-feedback">
+              <div *ngIf="nombre_empresa?.errors?.['required']">El nombre de la empresa es requerido.</div>
+              <div *ngIf="nombre_empresa?.errors?.['minlength']">Mínimo 3 caracteres.</div>
+              <div *ngIf="nombre_empresa?.errors?.['maxlength']">Máximo 100 caracteres.</div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="cif" class="form-label">CIF/NIF <span class="text-danger">*</span></label>
+            <input type="text" id="cif" formControlName="cif" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': cif?.invalid && (cif?.dirty || cif?.touched) }">
+            <div *ngIf="cif?.invalid && (cif?.dirty || cif?.touched)" class="invalid-feedback">
+              <div *ngIf="cif?.errors?.['required']">El CIF/NIF es requerido.</div>
+              <div *ngIf="cif?.errors?.['pattern']">Formato de CIF/NIF inválido.</div>
+              <div *ngIf="cif?.errors?.['maxlength']">Máximo 10 caracteres.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 mb-3">
+            <label for="direccion_fiscal" class="form-label">Dirección Fiscal</label>
+            <input type="text" id="direccion_fiscal" formControlName="direccion_fiscal" class="form-control"
+                  [ngClass]="{ 'is-invalid': direccion_fiscal?.invalid && (direccion_fiscal?.dirty || direccion_fiscal?.touched) }">
+            <div *ngIf="direccion_fiscal?.invalid && (direccion_fiscal?.dirty || direccion_fiscal?.touched)" class="invalid-feedback">
+               <div *ngIf="direccion_fiscal?.errors?.['maxlength']">Máximo 100 caracteres.</div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="pais" class="form-label">País</label>
+            <input type="text" id="pais" formControlName="pais" class="form-control"
+                  [ngClass]="{ 'is-invalid': pais?.invalid && (pais?.dirty || pais?.touched) }">
+             <div *ngIf="pais?.invalid && (pais?.dirty || pais?.touched)" class="invalid-feedback">
+               <div *ngIf="pais?.errors?.['maxlength']">Máximo 45 caracteres.</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+        <h5 class="card-title pb-2">{{ isEditMode ? 'Usuario Asociado (Informativo)' : 'Datos del Usuario Principal de la Empresa' }}</h5>
+        <p *ngIf="isEditMode && usuario_email?.value" class="form-text">
+            El usuario asociado a esta empresa tiene el email: <strong>{{ usuario_email?.value }}</strong>.
+            <br>La gestión detallada de este usuario (cambio de contraseña, etc.) se realiza en la sección de "Gestión de Usuarios".
+        </p>
+
+        <div class="row">
+          <div class="col-md-12 mb-3">
+            <label for="usuario_email" class="form-label">Email del Usuario <span *ngIf="!isEditMode" class="text-danger">*</span></label>
+            <input type="email" id="usuario_email" formControlName="usuario_email" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': usuario_email?.invalid && (usuario_email?.dirty || usuario_email?.touched) }">
+            <div *ngIf="usuario_email?.invalid && (usuario_email?.dirty || usuario_email?.touched)" class="invalid-feedback">
+              <div *ngIf="usuario_email?.errors?.['required']">El email del usuario es requerido.</div>
+              <div *ngIf="usuario_email?.errors?.['email']">Formato de email inválido.</div>
+              <div *ngIf="usuario_email?.errors?.['maxlength']">Máximo 45 caracteres.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row" *ngIf="!isEditMode"> <div class="col-md-6 mb-3">
+            <label for="usuario_nombre" class="form-label">Nombre del Usuario <span class="text-danger">*</span></label>
+            <input type="text" id="usuario_nombre" formControlName="usuario_nombre" class="form-control"
+                   [ngClass]="{ 'is-invalid': usuario_nombre?.invalid && (usuario_nombre?.dirty || usuario_nombre?.touched) }">
+            <div *ngIf="usuario_nombre?.invalid && (usuario_nombre?.dirty || usuario_nombre?.touched)" class="invalid-feedback">
+              <div *ngIf="usuario_nombre?.errors?.['required']">El nombre del usuario es requerido.</div>
+              <div *ngIf="usuario_nombre?.errors?.['minlength']">Mínimo 2 caracteres.</div>
+              <div *ngIf="usuario_nombre?.errors?.['maxlength']">Máximo 45 caracteres.</div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="usuario_apellidos" class="form-label">Apellidos del Usuario <span class="text-danger">*</span></label>
+            <input type="text" id="usuario_apellidos" formControlName="usuario_apellidos" class="form-control"
+                   [ngClass]="{ 'is-invalid': usuario_apellidos?.invalid && (usuario_apellidos?.dirty || usuario_apellidos?.touched) }">
+            <div *ngIf="usuario_apellidos?.invalid && (usuario_apellidos?.dirty || usuario_apellidos?.touched)" class="invalid-feedback">
+              <div *ngIf="usuario_apellidos?.errors?.['required']">Los apellidos del usuario son requeridos.</div>
+              <div *ngIf="usuario_apellidos?.errors?.['minlength']">Mínimo 2 caracteres.</div>
+              <div *ngIf="usuario_apellidos?.errors?.['maxlength']">Máximo 100 caracteres.</div>
+            </div>
+          </div>
+        </div>
+        <p *ngIf="!isEditMode" class="form-text">
+            Al crear la empresa, se generará una contraseña aleatoria para este usuario y se le asignará el rol "EMPRESA".
+            El backend debería notificar al usuario con sus credenciales.
+        </p>
+
+
+        <div *ngIf="errorMessage()" class="alert alert-danger mt-3" role="alert">
+            {{ errorMessage() }}
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" routerLink="/admin/empresas" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-x-circle me-2"></i>Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="empresaForm.invalid || isLoading()">
+            <span *ngIf="isLoading()" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <i *ngIf="!isLoading()" class="bi bi-check-circle-fill me-2"></i>
+            {{ isLoading() ? (isEditMode ? 'Actualizando...' : 'Guardando...') : submitButtonText() }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+// Estilos opcionales
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    // Ajuste para que los labels flotantes se vean bien dentro de columnas si es necesario
+}
+
+.form-floating > label {
+    // Bootstrap a veces necesita un pequeño ajuste en columnas
+    // left: 0.75rem; // Descomentar y ajustar si el label no se alinea bien
+}

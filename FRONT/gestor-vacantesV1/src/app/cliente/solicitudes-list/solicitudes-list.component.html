@@ -1,0 +1,24 @@
+<!-- src/app/cliente/solicitudes-list/solicitudes-list.component.html -->
+<div class="container py-4">
+  <h2>Mis Solicitudes</h2>
+  <ng-container *ngIf="solicitudes$ | async as list; else load">
+    <table *ngIf="list.length; else none" class="table table-striped">
+      <thead>
+        <tr>
+          <th>#</th><th>Vacante</th><th>Fecha</th><th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of list">
+          <td>{{ s.idSolicitud }}</td>
+          <td>{{ s.vacante.nombre }}</td>
+          <td>{{ s.fecha | date }}</td>
+          <td>{{ s.estado === 0 ? 'Presentada' : 'Adjudicada' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <ng-template #load><p>Cargando…</p></ng-template>
+  <ng-template #none><p>No tienes solicitudes.</p></ng-template>
+</div>

@@ -1,0 +1,22 @@
+.pagetitle h1, .breadcrumb { /* Reutiliza estilos si los tienes */ }
+
+.vacante-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  border: 1px solid #dee2e6;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+  }
+  .card-header {
+    font-size: 0.9rem;
+    // background-color: #f8f9fa;
+  }
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    // color: var(--bs-primary);
+  }
+  .card-text {
+    font-size: 0.9rem;
+  }
+}

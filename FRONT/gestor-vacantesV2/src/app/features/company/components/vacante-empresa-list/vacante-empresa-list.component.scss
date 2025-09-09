@@ -1,0 +1,22 @@
+.pagetitle h1, .breadcrumb { // Reutiliza estilos de admin si es necesario
+  // ...
+}
+
+.company-vacante-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+  }
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .card-text {
+    font-size: 0.9rem;
+  }
+  .badge {
+    font-size: 0.8rem;
+  }
+}

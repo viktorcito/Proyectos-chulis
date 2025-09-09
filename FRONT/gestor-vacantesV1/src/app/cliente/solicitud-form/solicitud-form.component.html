@@ -1,0 +1,30 @@
+<!-- src/app/cliente/solicitud-form/solicitud-form.component.html -->
+<div class="container py-4">
+  <h2>Enviar Solicitud</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="mb-3">
+      <label class="form-label">Archivo (nombre o URL)</label>
+      <input formControlName="archivo" class="form-control"/>
+      <div *ngIf="form.get('archivo')?.touched && form.get('archivo')?.invalid" class="text-danger">
+        Obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Comentarios</label>
+      <textarea formControlName="comentarios" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Currículum (nombre o URL)</label>
+      <input formControlName="curriculum" class="form-control"/>
+      <div *ngIf="form.get('curriculum')?.touched && form.get('curriculum')?.invalid" class="text-danger">
+        Obligatorio.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+      Enviar
+    </button>
+  </form>
+</div>

@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <div *ngIf="isLoadingVacante()" class="text-center my-5">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Cargando información de la vacante...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoadingVacante() && vacante() as vac">
+    <div class="pagetitle mb-3">
+      <h1>Postularme a: {{ vac.nombre }}</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+          <li class="breadcrumb-item"><a routerLink="/cliente/vacantes/buscar">Buscar Vacantes</a></li>
+          <li class="breadcrumb-item"><a [routerLink]="['/cliente/vacantes', vac.id_vacante]">{{ vac.nombre | slice:0:30 }}{{vac.nombre.length > 30 ? '...' : ''}}</a></li>
+          <li class="breadcrumb-item active">Postular</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Completa tu Postulación para "{{ vac.nombre }}"</h5>
+      </div>
+      <div class="card-body p-4">
+        <p class="text-muted">Empresa: {{ vac.empresa?.nombre_empresa || 'Confidencial' }}</p>
+        <hr>
+        <form [formGroup]="solicitudForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="mb-3">
+            <label for="cvFile" class="form-label">Adjuntar Currículum (CV) <span class="text-danger">*</span></label>
+            <input type="file" id="cvFile" (change)="onFileSelected($event)" class="form-control form-control-lg" accept=".pdf,.doc,.docx"
+                   [ngClass]="{ 'is-invalid': cvFile?.invalid && (cvFile?.touched || cvFile?.dirty) && cvFile?.errors?.['required'] }">
+            <div class="form-text">Formatos permitidos: PDF, DOC, DOCX. Tamaño máximo: 5MB (ejemplo).</div>
+            <div *ngIf="fileName()" class="mt-2 alert alert-light py-1 px-2 border">
+                Archivo seleccionado: <strong>{{ fileName() }}</strong>
+            </div>
+            <div *ngIf="cvFile?.invalid && (cvFile?.touched || cvFile?.dirty) && cvFile?.errors?.['required']" class="invalid-feedback">
+              Es obligatorio adjuntar tu currículum.
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="comentarios" class="form-label">Carta de Presentación o Comentarios Adicionales</label>
+            <textarea id="comentarios" formControlName="comentarios" class="form-control" rows="6"
+                      placeholder="Incluye aquí tu carta de presentación, experiencia relevante, educación, o cualquier información adicional que desees compartir con la empresa."></textarea>
+            <div *ngIf="comentarios?.invalid && (comentarios?.dirty || comentarios?.touched)" class="invalid-feedback">
+              <div *ngIf="comentarios?.errors?.['maxlength']">Máximo 2000 caracteres.</div>
+            </div>
+          </div>
+
+          <div *ngIf="errorMessage()" class="alert alert-danger" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage() }}
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <a [routerLink]="['/cliente/vacantes', vac.id_vacante]" class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-arrow-left-circle me-2"></i>Volver al Detalle
+            </a>
+            <button type="submit" class="btn btn-success btn-lg" [disabled]="solicitudForm.invalid || isSubmitting() || solicitudForm.disabled">
+              <span *ngIf="isSubmitting()" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              <i *ngIf="!isSubmitting()" class="bi bi-send-check-fill me-2"></i>
+              {{ isSubmitting() ? 'Enviando Postulación...' : 'Enviar Postulación' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoadingVacante() && !vacante() && !errorMessage()" class="alert alert-warning mt-4" role="alert">
+    No se encontró la información de la vacante para postular. Por favor, <a routerLink="/cliente/vacantes/buscar">intenta buscarla de nuevo</a>.
+  </div>
+</div>

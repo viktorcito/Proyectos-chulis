@@ -1,0 +1,36 @@
+.navbar {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+
+    &.active {
+        font-weight: 500;
+        color: #ffffff !important; // Bootstrap a veces necesita !important para override
+    }
+     &:hover {
+        color: #f0f0f0 !important;
+    }
+}
+
+.dropdown-menu {
+    font-size: 0.9rem;
+    .dropdown-item {
+        &:active, &.active {
+            background-color: var(--bs-primary); // O el color que prefieras
+            color: white;
+        }
+    }
+}
+
+.btn.active-btn { // Para el botón de registro
+    // Estilos si quieres que se vea diferente cuando la ruta de registro está activa
+}

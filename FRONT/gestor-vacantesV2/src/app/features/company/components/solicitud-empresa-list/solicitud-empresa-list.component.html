@@ -1,0 +1,106 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-3">
+    <h1>Solicitudes Recibidas</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item"><a routerLink="/empresa/dashboard">Empresa</a></li>
+        <li class="breadcrumb-item active">Solicitudes Recibidas</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="filtroVacante" class="form-label">Filtrar por Vacante:</label>
+      <select id="filtroVacante" class="form-select"
+              [ngModel]="filtroVacanteId"
+              (change)="onFilterChange($event)">
+        <option [ngValue]="null">Todas mis vacantes</option>
+        <option *ngFor="let vac of vacantesUnicas()" [ngValue]="vac.id_vacante">
+          {{ vac.nombre }} (ID: {{ vac.id_vacante }})
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading()" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
+    <p class="mt-2">Cargando solicitudes...</p>
+  </div>
+
+  <div *ngIf="errorCarga()" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorCarga() }}
+    <button type="button" class="btn-close" (click)="errorCarga.set(null)" aria-label="Close"></button>
+  </div>
+
+  <div *ngIf="!isLoading() && !errorCarga() && solicitudes().length === 0" class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle-fill me-2"></i>
+    <span *ngIf="!filtroVacanteId">No hay solicitudes para ninguna de tus vacantes.</span>
+    <span *ngIf="filtroVacanteId">No hay solicitudes para la vacante seleccionada.</span>
+  </div>
+
+  <div *ngIf="!isLoading() && solicitudes().length > 0" class="card shadow-sm">
+    <div class="card-header" *ngIf="filtroVacanteId && solicitudes()[0]?.vacante">
+      Mostrando solicitudes para: <strong>{{ solicitudes()[0]?.vacante?.nombre }}</strong>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">ID Sol.</th>
+              <th scope="col">Vacante Aplicada</th>
+              <th scope="col">Candidato</th>
+              <th scope="col">Email Candidato</th>
+              <th scope="col">Fecha Solicitud</th>
+              <th scope="col" class="text-center">CV</th>
+              <th scope="col" class="text-center">Estado Solicitud</th>
+              <th scope="col" class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let solicitud of solicitudes()" [class.table-success]="solicitud.estado === 1">
+              <td class="fw-bold">{{ solicitud.id_solicitud }}</td>
+              <td>
+                {{ solicitud.vacante?.nombre || 'N/A' }}
+                <small class="d-block text-muted">(ID Vac: {{ solicitud.id_vacante }})</small>
+              </td>
+              <td>{{ solicitud.usuario?.nombre || '' }} {{ solicitud.usuario?.apellidos || '' }}</td>
+              <td>{{ solicitud.email }}</td>
+              <td>{{ solicitud.fecha | date:'dd/MM/yyyy HH:mm':'es-ES' }}</td>
+              <td class="text-center">
+                <a [href]="getArchivoUrl(solicitud)" target="_blank" class="btn btn-sm btn-outline-secondary" title="Descargar CV: {{solicitud.archivo}}">
+                  <i class="bi bi-download"></i> {{ solicitud.archivo.substring(0,15) }}...
+                </a>
+              </td>
+              <td class="text-center">
+                <span [ngClass]="getSolicitudEstadoBadgeClass(solicitud.estado)">
+                  {{ getSolicitudEstadoTexto(solicitud.estado) }}
+                </span>
+              </td>
+              <td class="text-center">
+                <button type="button"
+                        class="btn btn-sm btn-success"
+                        *ngIf="solicitud.estado === 0 && solicitud.vacante?.estatus === 'CREADA'"
+                        (click)="adjudicarVacanteASolicitud(solicitud)"
+                        title="Adjudicar esta vacante a este candidato">
+                  <i class="bi bi-person-check-fill"></i> Adjudicar
+                </button>
+                <span *ngIf="solicitud.estado === 1" class="text-success fw-bold">
+                  <i class="bi bi-check-circle-fill"></i> Vacante Adjudicada
+                </span>
+                <span *ngIf="solicitud.vacante?.estatus === 'CUBIERTA' && solicitud.estado !== 1" class="text-muted small">
+                  Vacante ya cubierta
+                </span>
+                 <span *ngIf="solicitud.vacante?.estatus === 'CANCELADA'" class="text-muted small">
+                  Vacante cancelada
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+  </div>
+</div>

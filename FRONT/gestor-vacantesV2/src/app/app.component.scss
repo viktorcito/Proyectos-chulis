@@ -1,0 +1,38 @@
+/* You can add global styles to this file, and also import other style files */
+// Primero importa las funciones y variables de Bootstrap si quieres personalizarlas
+// @import "bootstrap/scss/functions";
+// @import "bootstrap/scss/variables";
+// @import "bootstrap/scss/maps";
+// @import "bootstrap/scss/mixins";
+// @import "bootstrap/scss/utilities";
+
+// Luego el resto de Bootstrap
+@import "bootstrap/scss/bootstrap";
+
+html, body {
+  height: 100%;
+  // font-family: 'Roboto', sans-serif; // Ejemplo de fuente global
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: #f4f7f6; // Un color de fondo suave
+}
+
+main.flex-grow-1 {
+  flex-grow: 1;
+}
+
+app-footer footer {
+  padding: 1.5rem 0;
+  background-color: #343a40; // Un footer oscuro
+  color: #f8f9fa; // Texto claro para el footer
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+// Clases de utilidad personalizadas si las necesitas
+.clickable {
+  cursor: pointer;
+}

@@ -1,0 +1,23 @@
+.pagetitle h1, .breadcrumb { /* Reutiliza estilos si los tienes */ }
+
+.table th, .table td {
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.badge {
+  font-size: 0.8rem;
+}
+
+.table-success td {
+    // color: #0a3622; // Color más oscuro para texto en fondo success
+}
+
+// Estilo para el nombre de archivo si es muy largo
+.btn-outline-secondary[title^="Descargar CV"] {
+    max-width: 150px; // Ajusta según necesidad
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block; // Necesario para que text-overflow funcione
+}

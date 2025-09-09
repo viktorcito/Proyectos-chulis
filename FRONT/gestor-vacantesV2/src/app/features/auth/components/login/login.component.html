@@ -1,0 +1,47 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5 col-xl-4">
+      <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header bg-primary text-white text-center py-3">
+          <h3 class="fw-light my-0">Iniciar Sesión</h3>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="form-floating mb-3">
+              <input type="email" id="email" formControlName="email" class="form-control" placeholder="name@example.com"
+                     [ngClass]="{ 'is-invalid': email?.invalid && (email?.dirty || email?.touched) }">
+              <label for="email">Correo Electrónico</label>
+              <div *ngIf="email?.invalid && (email?.dirty || email?.touched)" class="invalid-feedback">
+                <div *ngIf="email?.errors?.['required']">El correo es requerido.</div>
+                <div *ngIf="email?.errors?.['email']">Formato de correo inválido.</div>
+              </div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="password" id="password_var_id" formControlName="password_var" class="form-control" placeholder="Contraseña"
+                     [ngClass]="{ 'is-invalid': password_var_getter?.invalid && (password_var_getter?.dirty || password_var_getter?.touched) }">
+              <label for="password_var_id">Contraseña</label>
+              <div *ngIf="password_var_getter?.invalid && (password_var_getter?.dirty || password_var_getter?.touched)" class="invalid-feedback">
+                <div *ngIf="password_var_getter?.errors?.['required']">La contraseña es requerida.</div>
+              </div>
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger mt-3 py-2 fade show" role="alert">
+              {{ errorMessage }}
+            </div>
+
+            <div class="d-grid mt-4 mb-0">
+              <button type="submit" class="btn btn-primary btn-lg fw-semibold" [disabled]="isLoading || loginForm.invalid">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                {{ isLoading ? 'Ingresando...' : 'Ingresar' }}
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center py-3">
+          <div class="small">¿No tienes cuenta (como cliente)? <a routerLink="/auth/register" class="fw-medium">Regístrate aquí</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

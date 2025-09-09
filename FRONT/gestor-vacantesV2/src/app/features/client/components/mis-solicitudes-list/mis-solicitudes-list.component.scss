@@ -1,0 +1,29 @@
+.pagetitle h1, .breadcrumb { /* Reutiliza estilos si los tienes */ }
+
+.solicitud-item {
+  transition: background-color 0.3s ease-in-out;
+  h5 a {
+    color: var(--bs-primary);
+    &:hover {
+      text-decoration: underline !important;
+    }
+  }
+  &.list-group-item-success {
+    border-left: 5px solid var(--bs-success);
+  }
+}
+
+.highlight-new {
+  animation: highlightAnimation 2s ease-out forwards;
+  border: 2px solid var(--bs-success); // Un borde más prominente para el nuevo
+}
+
+@keyframes highlightAnimation {
+  0% { background-color: var(--bs-success-bg-subtle); }
+  70% { background-color: var(--bs-success-bg-subtle); }
+  100% { background-color: transparent; }
+}
+
+.badge {
+    font-size: 0.85em;
+}

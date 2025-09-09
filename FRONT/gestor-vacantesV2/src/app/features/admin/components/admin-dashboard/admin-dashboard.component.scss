@@ -1,0 +1,61 @@
+.pagetitle {
+  margin-bottom: 10px;
+  h1 {
+    font-size: 24px;
+    margin-bottom: 0;
+    font-weight: 600;
+    color: #012970; // Color primario de la plantilla NiceAdmin (ejemplo)
+  }
+}
+
+.breadcrumb {
+  font-size: 14px;
+  font-family: "Nunito", sans-serif; // Ejemplo de fuente
+  color: #899bbd; // Color secundario (ejemplo)
+  font-weight: 600;
+  .breadcrumb-item a {
+    color: #899bbd;
+    transition: 0.3s;
+    &:hover {
+      color: #51678f;
+    }
+  }
+  .active {
+    color: #51678f;
+    font-weight: 600;
+  }
+}
+
+.info-card {
+  margin-bottom: 30px;
+  .card-body {
+    padding: 20px;
+  }
+  .card-title {
+    padding: 0 0 15px 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #012970;
+    font-family: "Poppins", sans-serif; // Ejemplo
+    span {
+      color: #899bbd;
+      font-size: 14px;
+      font-weight: 400;
+    }
+  }
+  .card-icon {
+    font-size: 32px;
+    line-height: 0;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    flex-grow: 0;
+    i {
+      font-size: 28px; // Ajusta el tamaño del ícono de Bootstrap
+    }
+  }
+  // Colores de fondo para los íconos (ejemplos)
+  .bg-primary-light { background-color: rgba(var(--bs-primary-rgb), 0.1); }
+  .bg-success-light { background-color: rgba(var(--bs-success-rgb), 0.1); }
+  .bg-info-light { background-color: rgba(var(--bs-info-rgb), 0.1); }
+}

@@ -1,0 +1,26 @@
+<!-- src/app/empresa/solicitudes-list/solicitudes-empresa-list.component.html -->
+<div class="container py-4">
+  <h2>Solicitudes Vacante #{{ vacanteId }}</h2>
+
+  <ng-container *ngIf="solicitudes$ | async as list; else load">
+    <table *ngIf="list.length; else none" class="table table-hover">
+      <thead>
+        <tr>
+          <th>#</th><th>Usuario</th><th>Fecha</th><th>Archivo</th><th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of list">
+          <td>{{ s.idSolicitud }}</td>
+          <td>{{ s.usuario.nombre }} {{ s.usuario.apellidos }}</td>
+          <td>{{ s.fecha | date }}</td>
+          <td>{{ s.archivo }}</td>
+          <td>{{ s.estado === 0 ? 'Presentada' : 'Adjudicada' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <ng-template #load><p>Cargando…</p></ng-template>
+  <ng-template #none><p>No hay solicitudes.</p></ng-template>
+</div>

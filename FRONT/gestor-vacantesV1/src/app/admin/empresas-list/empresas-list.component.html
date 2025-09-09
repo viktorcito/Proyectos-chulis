@@ -1,0 +1,26 @@
+<!-- src/app/admin/empresas-list/empresas-list.component.html -->
+<div class="container py-4">
+  <h2>Gestión de Empresas</h2>
+  <a routerLink="/admin/empresas/nuevo" class="btn btn-success mb-3">Nueva Empresa</a>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>#</th><th>CIF</th><th>Empresa</th><th>Contacto</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody *ngIf="empresas$ | async as list">
+      <tr *ngFor="let e of list">
+        <td>{{e.idEmpresa}}</td>
+        <td>{{e.cif}}</td>
+        <td>{{e.nombreEmpresa}}</td>
+        <td>{{e.usuario.nombre}} {{e.usuario.apellidos}}<br/>({{e.usuario.email}})</td>
+        <td>
+          <button class="btn btn-sm btn-danger" (click)="borrar(e.idEmpresa)">
+            🗑️
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

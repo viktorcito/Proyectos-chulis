@@ -1,0 +1,106 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-3">
+    <h1>{{ pageTitle() }}</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item"><a routerLink="/admin">Admin</a></li>
+        <li class="breadcrumb-item"><a routerLink="/admin/administradores">Administradores</a></li>
+        <li class="breadcrumb-item active">{{ isEditMode ? 'Editar' : 'Nuevo' }}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <div *ngIf="isLoading() && isEditMode" class="text-center my-5">
+        <div class="spinner-border text-danger" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 fs-5">Cargando datos del administrador...</p>
+      </div>
+
+      <form [formGroup]="adminForm" (ngSubmit)="onSubmit()" *ngIf="!(isLoading() && isEditMode)" novalidate>
+        <h5 class="card-title pb-2">Datos del Administrador</h5>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+            <input type="text" id="nombre" formControlName="nombre" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': nombre?.invalid && (nombre?.dirty || nombre?.touched) }">
+            <div *ngIf="nombre?.invalid && (nombre?.dirty || nombre?.touched)" class="invalid-feedback">
+              <div *ngIf="nombre?.errors?.['required']">El nombre es requerido.</div>
+              <div *ngIf="nombre?.errors?.['minlength']">Mínimo 2 caracteres.</div>
+              <div *ngIf="nombre?.errors?.['maxlength']">Máximo 45 caracteres.</div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="apellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
+            <input type="text" id="apellidos" formControlName="apellidos" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': apellidos?.invalid && (apellidos?.dirty || apellidos?.touched) }">
+            <div *ngIf="apellidos?.invalid && (apellidos?.dirty || apellidos?.touched)" class="invalid-feedback">
+              <div *ngIf="apellidos?.errors?.['required']">Los apellidos son requeridos.</div>
+              <div *ngIf="apellidos?.errors?.['minlength']">Mínimo 2 caracteres.</div>
+              <div *ngIf="apellidos?.errors?.['maxlength']">Máximo 100 caracteres.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+          <input type="email" id="email" formControlName="email" class="form-control form-control-lg"
+                 [ngClass]="{ 'is-invalid': email?.invalid && (email?.dirty || email?.touched) }"
+                 [readOnly]="isEditMode">
+          <div *ngIf="email?.invalid && (email?.dirty || email?.touched)" class="invalid-feedback">
+            <div *ngIf="email?.errors?.['required']">El email es requerido.</div>
+            <div *ngIf="email?.errors?.['email']">Formato de email inválido.</div>
+            <div *ngIf="email?.errors?.['maxlength']">Máximo 45 caracteres.</div>
+          </div>
+        </div>
+
+        <ng-container *ngIf="!isEditMode">
+          <div class="mb-3">
+            <label for="password_var_id_admin" class="form-label">Contraseña <span class="text-danger">*</span></label>
+            <input type="password" id="password_var_id_admin" formControlName="password_var" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': password_var_getter?.invalid && (password_var_getter?.dirty || password_var_getter?.touched) }">
+            <div *ngIf="password_var_getter?.invalid && (password_var_getter?.dirty || password_var_getter?.touched)" class="invalid-feedback">
+              <div *ngIf="password_var_getter?.errors?.['required']">La contraseña es requerida.</div>
+              <div *ngIf="password_var_getter?.errors?.['minlength']">Mínimo 6 caracteres.</div>
+              <div *ngIf="password_var_getter?.errors?.['maxlength']">Máximo 100 caracteres.</div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="confirmPasswordAdmin" class="form-label">Confirmar Contraseña <span class="text-danger">*</span></label>
+            <input type="password" id="confirmPasswordAdmin" formControlName="confirmPassword" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': (confirmPassword?.invalid || adminForm.errors?.['mismatch']) && (confirmPassword?.dirty || confirmPassword?.touched) }">
+            <div *ngIf="(confirmPassword?.invalid || adminForm.errors?.['mismatch']) && (confirmPassword?.dirty || confirmPassword?.touched)" class="invalid-feedback">
+              <div *ngIf="confirmPassword?.errors?.['required']">Confirmar contraseña es requerido.</div>
+              <div *ngIf="adminForm.errors?.['mismatch'] && !confirmPassword?.errors?.['required']">Las contraseñas no coinciden.</div>
+            </div>
+          </div>
+        </ng-container>
+
+         <div class="form-check form-switch mb-3 mt-4">
+            <input class="form-check-input" type="checkbox" role="switch" id="enabled" formControlName="enabled">
+            <label class="form-check-label" for="enabled">Usuario Habilitado</label>
+          </div>
+
+
+        <div *ngIf="errorMessage()" class="alert alert-danger" role="alert">
+            {{ errorMessage() }}
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" routerLink="/admin/administradores" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-x-circle me-2"></i>Cancelar
+          </button>
+          <button type="submit" class="btn btn-danger btn-lg" [disabled]="adminForm.invalid || isLoading()">
+            <span *ngIf="isLoading()" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <i *ngIf="!isLoading()" class="bi bi-check-circle-fill me-2"></i>
+            {{ isLoading() ? (isEditMode ? 'Actualizando...' : 'Guardando...') : submitButtonText() }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

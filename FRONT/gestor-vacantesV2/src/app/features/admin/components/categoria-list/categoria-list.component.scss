@@ -1,0 +1,11 @@
+.table th, .table td {
+  vertical-align: middle;
+}
+
+.btn-outline-secondary i, .btn-outline-danger i {
+  pointer-events: none; // Para que el click del botón no se pierda en el ícono
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f8f9fa; // Un ligero hover para las filas
+}

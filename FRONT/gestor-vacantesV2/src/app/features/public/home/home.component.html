@@ -1,0 +1,47 @@
+<div class="container py-5">
+  <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+    <div class="container-fluid py-5">
+      <h1 class="display-5 fw-bold">Bienvenido al Gestor de Vacantes</h1>
+      <p class="col-md-10 fs-4">
+        Tu plataforma integral para encontrar las mejores oportunidades de empleo y para que las empresas publiquen sus vacantes y gestionen candidatos de forma eficiente.
+      </p>
+      <ng-container *ngIf="!isAuthenticated(); else loggedInActions">
+        <a class="btn btn-primary btn-lg me-2" routerLink="/auth/login" role="button">Iniciar Sesión</a>
+        <a class="btn btn-success btn-lg" routerLink="/auth/register" role="button">Registrarse (Cliente)</a>
+      </ng-container>
+      <ng-template #loggedInActions>
+        <p class="fs-5">Hola, {{ currentUser()?.nombre || currentUser()?.email }}!</p>
+        <a *ngIf="currentUser()?.rol === 'CLIENTE'" class="btn btn-info btn-lg me-2" routerLink="/cliente/vacantes">Buscar Vacantes</a>
+        <a *ngIf="currentUser()?.rol === 'EMPRESA'" class="btn btn-info btn-lg me-2" routerLink="/empresa/vacantes">Gestionar Mis Vacantes</a>
+        <a *ngIf="currentUser()?.rol === 'ADMON'" class="btn btn-info btn-lg me-2" routerLink="/admin">Panel de Administración</a>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="row align-items-md-stretch">
+    <div class="col-md-6 mb-4">
+      <div class="h-100 p-5 text-white bg-dark rounded-3 shadow">
+        <h2>Para Candidatos</h2>
+        <p>Encuentra el trabajo de tus sueños. Busca entre miles de vacantes, filtra por categoría, tipo de contrato y más. Postúlate fácilmente y haz seguimiento de tus solicitudes.</p>
+        <a class="btn btn-outline-light" routerLink="/cliente/vacantes" role="button" *ngIf="isAuthenticated() && currentUser()?.rol === 'CLIENTE'; else publicSearchVacancies">
+          Empezar Búsqueda &raquo;
+        </a>
+        <ng-template #publicSearchVacancies>
+           <a class="btn btn-outline-light" routerLink="/auth/register" role="button">Regístrate y Busca &raquo;</a>
+        </ng-template>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="h-100 p-5 bg-body-secondary border rounded-3 shadow">
+        <h2>Para Empresas</h2>
+        <p>Publica tus vacantes y llega a miles de profesionales. Gestiona las solicitudes de forma centralizada, revisa perfiles y encuentra al candidato ideal para tu equipo.</p>
+         <a class="btn btn-outline-secondary" routerLink="/empresa/vacantes" role="button" *ngIf="isAuthenticated() && currentUser()?.rol === 'EMPRESA'; else publicRegisterCompany">
+          Publicar Vacante &raquo;
+        </a>
+        <ng-template #publicRegisterCompany>
+            <a class="btn btn-outline-secondary" routerLink="/auth/login" role="button">Accede o Contáctanos &raquo;</a>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-4">
+    <h1>Panel de Empresa</h1>
+    <nav *ngIf="!isLoading() && empresa()">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item active">Dashboard Empresa: {{ empresa()?.nombre_empresa }}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div *ngIf="isLoading()" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
+  </div>
+
+  <section class="section dashboard" *ngIf="!isLoading() && empresa()">
+    <div class="row">
+      <div class="col-xxl-4 col-md-6">
+        <div class="card info-card sales-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Gestión de <span>| Vacantes</span></h5>
+            <div class="d-flex align-items-center">
+              <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-primary-light">
+                <i class="bi bi-card-list text-primary"></i>
+              </div>
+              <div class="ps-3">
+                <p>Publica y administra tus ofertas de empleo.</p>
+                <a routerLink="/empresa/vacantes" class="btn btn-sm btn-outline-primary">Mis Vacantes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xxl-4 col-md-6">
+        <div class="card info-card revenue-card shadow-sm">
+           <div class="card-body">
+            <h5 class="card-title">Gestión de <span>| Solicitudes</span></h5>
+            <div class="d-flex align-items-center">
+              <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-success-light">
+                <i class="bi bi-people text-success"></i>
+              </div>
+              <div class="ps-3">
+                 <p>Revisa y gestiona los candidatos postulados.</p>
+                <a routerLink="/empresa/solicitudes" class="btn btn-sm btn-outline-success">Solicitudes Recibidas</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <div class="col-xxl-4 col-md-6">
+        <div class="card info-card customers-card shadow-sm">
+           <div class="card-body">
+            <h5 class="card-title">Perfil de <span>| Empresa</span></h5>
+            <div class="d-flex align-items-center">
+              <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-info-light">
+                <i class="bi bi-building-gear text-info"></i>
+              </div>
+              <div class="ps-3">
+                 <p>Actualiza los datos de tu empresa.</p>
+                <a routerLink="/empresa/perfil" class="btn btn-sm btn-outline-info">Editar Perfil</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div *ngIf="!isLoading() && !empresa()" class="alert alert-warning">
+    No se pudo cargar la información de la empresa.
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-3">
+    <h1>{{ pageTitle() }}</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item"><a routerLink="/empresa/dashboard">Empresa</a></li>
+        <li class="breadcrumb-item"><a routerLink="/empresa/vacantes">Mis Vacantes</a></li>
+        <li class="breadcrumb-item active">{{ isEditMode ? 'Editar' : 'Nueva' }}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <div *ngIf="isLoading()" class="text-center my-5">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 fs-5">Cargando datos de la vacante...</p>
+      </div>
+
+      <form [formGroup]="vacanteForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading()" novalidate>
+        <h5 class="card-title pb-2">Detalles de la Vacante</h5>
+        <div class="row">
+          <div class="col-md-8 mb-3">
+            <label for="nombre" class="form-label">Título del Puesto <span class="text-danger">*</span></label>
+            <input type="text" id="nombre" formControlName="nombre" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': nombre?.invalid && (nombre?.dirty || nombre?.touched) }">
+            <div *ngIf="nombre?.invalid && (nombre?.dirty || nombre?.touched)" class="invalid-feedback">
+              <div *ngIf="nombre?.errors?.['required']">El título es requerido.</div>
+              <div *ngIf="nombre?.errors?.['minlength']">Mínimo 5 caracteres.</div>
+              <div *ngIf="nombre?.errors?.['maxlength']">Máximo 200 caracteres.</div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="id_categoria" class="form-label">Categoría <span class="text-danger">*</span></label>
+            <select id="id_categoria" formControlName="id_categoria" class="form-select form-select-lg"
+                    [ngClass]="{ 'is-invalid': id_categoria?.invalid && (id_categoria?.dirty || id_categoria?.touched) }">
+              <option [ngValue]="null" disabled>Seleccione una categoría...</option>
+              <option *ngFor="let cat of categorias$ | async" [ngValue]="cat.id_categoria">
+                {{ cat.nombre }}
+              </option>
+            </select>
+            <div *ngIf="id_categoria?.invalid && (id_categoria?.dirty || id_categoria?.touched)" class="invalid-feedback">
+              <div *ngIf="id_categoria?.errors?.['required']">La categoría es requerida.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="descripcion" class="form-label">Descripción del Puesto <span class="text-danger">*</span></label>
+          <textarea id="descripcion" formControlName="descripcion" class="form-control" rows="5"
+                    [ngClass]="{ 'is-invalid': descripcion?.invalid && (descripcion?.dirty || descripcion?.touched) }"></textarea>
+          <div *ngIf="descripcion?.invalid && (descripcion?.dirty || descripcion?.touched)" class="invalid-feedback">
+            <div *ngIf="descripcion?.errors?.['required']">La descripción es requerida.</div>
+            <div *ngIf="descripcion?.errors?.['minlength']">Mínimo 50 caracteres.</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="detalles" class="form-label">Requisitos y Detalles Adicionales <span class="text-danger">*</span></label>
+          <textarea id="detalles" formControlName="detalles" class="form-control" rows="5"
+                    [ngClass]="{ 'is-invalid': detalles?.invalid && (detalles?.dirty || detalles?.touched) }"></textarea>
+          <div *ngIf="detalles?.invalid && (detalles?.dirty || detalles?.touched)" class="invalid-feedback">
+            <div *ngIf="detalles?.errors?.['required']">Los detalles son requeridos.</div>
+            <div *ngIf="detalles?.errors?.['minlength']">Mínimo 50 caracteres.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="salario" class="form-label">Salario (Bruto Anual Aprox.) <span class="text-danger">*</span></label>
+            <div class="input-group input-group-lg">
+                <span class="input-group-text">€</span>
+                <input type="number" id="salario" formControlName="salario" class="form-control" placeholder="Ej: 30000"
+                       [ngClass]="{ 'is-invalid': salario?.invalid && (salario?.dirty || salario?.touched) }">
+            </div>
+            <div *ngIf="salario?.invalid && (salario?.dirty || salario?.touched)" class="invalid-feedback d-block">
+              <div *ngIf="salario?.errors?.['required']">El salario es requerido.</div>
+              <div *ngIf="salario?.errors?.['min']">El salario debe ser un valor positivo.</div>
+            </div>
+          </div>
+           <div class="col-md-4 mb-3">
+            <label for="imagen" class="form-label">Nombre Imagen (ej: logo_empresa.png) <span class="text-danger">*</span></label>
+            <input type="text" id="imagen" formControlName="imagen" class="form-control form-control-lg"
+                   [ngClass]="{ 'is-invalid': imagen?.invalid && (imagen?.dirty || imagen?.touched) }">
+            <div class="form-text">Nombre del archivo de imagen (ej: `mi_vacante.jpg`). La gestión de subida de archivos no está implementada en este formulario.</div>
+            <div *ngIf="imagen?.invalid && (imagen?.dirty || imagen?.touched)" class="invalid-feedback">
+                <div *ngIf="imagen?.errors?.['required']">El nombre de la imagen es requerido.</div>
+                <div *ngIf="imagen?.errors?.['maxlength']">Máximo 250 caracteres.</div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3 align-self-center pt-3">
+            <div class="form-check form-switch form-check-lg">
+              <input class="form-check-input" type="checkbox" role="switch" id="destacado" formControlName="destacado">
+              <label class="form-check-label" for="destacado">Marcar como Destacado</label>
+            </div>
+          </div>
+        </div>
+
+
+        <div *ngIf="errorMessage()" class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage() }}
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" routerLink="/empresa/vacantes" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-x-circle me-2"></i>Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="vacanteForm.invalid || isSaving() || vacanteForm.disabled">
+            <span *ngIf="isSaving()" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <i *ngIf="!isSaving()" class="bi bi-check-circle-fill me-2"></i>
+            {{ isSaving() ? (isEditMode ? 'Actualizando...' : 'Publicando...') : submitButtonText() }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

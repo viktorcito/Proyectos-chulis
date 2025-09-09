@@ -1,0 +1,22 @@
+<!-- src/app/admin/categorias-list/categorias-list.component.html -->
+<div class="container py-4">
+  <h2>Gestión de Categorías</h2>
+  <a routerLink="/admin/categorias/nuevo" class="btn btn-success mb-3">Nueva Categoría</a>
+
+  <table class="table table-striped">
+    <thead>
+      <tr><th>#</th><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
+    </thead>
+    <tbody *ngIf="categorias$ | async as cats">
+      <tr *ngFor="let c of cats">
+        <td>{{c.idCategoria}}</td>
+        <td>{{c.nombre}}</td>
+        <td>{{c.descripcion}}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editar(c.idCategoria)">✎</button>
+          <button class="btn btn-sm btn-danger"          (click)="borrar(c.idCategoria)">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

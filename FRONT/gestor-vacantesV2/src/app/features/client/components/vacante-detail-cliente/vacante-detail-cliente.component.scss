@@ -1,0 +1,27 @@
+.vacante-detalle-container {
+  .card-header h2 {
+    font-size: 1.75rem; // Hacer el título principal más grande
+  }
+  .section-title {
+    font-size: 1.3rem;
+    color: var(--bs-primary);
+    border-bottom: 2px solid var(--bs-primary-bg-subtle);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem !important;
+  }
+  .text-justify {
+    text-align: justify;
+  }
+  .pre-wrap {
+    white-space: pre-wrap; // Para respetar saltos de línea y espacios en descripción/detalles
+  }
+  p strong {
+    color: #495057; // Un gris oscuro para los labels
+  }
+  .badge {
+    font-size: 0.9em;
+  }
+}
+.breadcrumb-item a {
+    text-decoration: none;
+}

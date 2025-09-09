@@ -1,0 +1,71 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-3">
+    <h1>Mis Postulaciones</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item"><a routerLink="/cliente/dashboard">Mi Espacio</a></li>
+        <li class="breadcrumb-item active">Mis Postulaciones</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div *ngIf="isLoading()" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
+    <p class="mt-2">Cargando tus postulaciones...</p>
+  </div>
+
+  <div *ngIf="errorCarga()" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorCarga() }}
+     <button type="button" class="btn-close" (click)="errorCarga.set(null)" aria-label="Close"></button>
+  </div>
+
+  <div *ngIf="!isLoading() && !errorCarga() && misSolicitudes().length === 0" class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle-fill me-2"></i> No has realizado ninguna postulación todavía.
+    <a routerLink="/cliente/vacantes/buscar" class="alert-link ms-1">¡Encuentra tu próxima oportunidad!</a>
+  </div>
+
+  <div *ngIf="!isLoading() && misSolicitudes().length > 0" class="list-group shadow-sm">
+    <div *ngFor="let solicitud of misSolicitudes()"
+         class="list-group-item list-group-item-action flex-column align-items-start solicitud-item"
+         [class.list-group-item-success]="solicitud.estado === 1"
+         [class.highlight-new]="solicitud.id_solicitud === highlightSolicitudId()">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1 text-primary">
+          <a [routerLink]="['/cliente/vacantes', solicitud.id_vacante]" class="text-decoration-none">
+            {{ solicitud.vacante?.nombre || 'Vacante no disponible' }}
+          </a>
+        </h5>
+        <small class="text-muted">{{ solicitud.fecha | date:'dd/MM/yyyy HH:mm':'es-ES' }}</small>
+      </div>
+      <p class="mb-1">
+        <span class="fw-semibold">Empresa:</span> {{ solicitud.vacante?.empresa?.nombre_empresa || 'No especificada' }}
+      </p>
+      <p class="mb-1">
+        <span class="fw-semibold">Estado de tu postulación:</span>
+        <span [ngClass]="getSolicitudEstadoBadgeClass(solicitud.estado)">
+          {{ getSolicitudEstadoTexto(solicitud.estado) }}
+        </span>
+        <span *ngIf="(solicitud as any).estado_visual === 'CANCELADA_POR_USUARIO'" class="badge bg-warning text-dark ms-2">
+          Cancelada por ti
+        </span>
+      </p>
+       <p class="mb-1 small text-muted" *ngIf="solicitud.vacante?.estatus && solicitud.vacante?.estatus !== 'CREADA' && solicitud.estado !== 1">
+        Estado de la Vacante: {{ solicitud.vacante?.estatus }}
+      </p>
+
+      <div class="mt-2 d-flex justify-content-between align-items-center">
+         <small class="text-muted">ID Solicitud: {{solicitud.id_solicitud}}</small>
+        <button type="button" class="btn btn-sm btn-outline-danger"
+                *ngIf="puedeCancelarSolicitud(solicitud) && (solicitud as any).estado_visual !== 'CANCELADA_POR_USUARIO'"
+                (click)="cancelarMiSolicitud(solicitud)"
+                title="Cancelar mi postulación">
+          <i class="bi bi-x-circle-fill"></i> Cancelar Postulación
+        </button>
+        <span *ngIf="!puedeCancelarSolicitud(solicitud) && (solicitud as any).estado_visual !== 'CANCELADA_POR_USUARIO' && solicitud.estado !== 1" class="text-muted small fst-italic">
+          No cancelable
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

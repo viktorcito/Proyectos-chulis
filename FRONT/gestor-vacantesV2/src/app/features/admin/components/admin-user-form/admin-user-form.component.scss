@@ -1,0 +1,16 @@
+// Hereda estilos de .pagetitle y .breadcrumb si los tienes en un SCSS global de admin o app
+.form-label span.text-danger {
+  font-size: 0.9em;
+}
+.card-title {
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #012970;
+}
+.form-check-input {
+    width: 2.5em;
+    height: 1.25em;
+}

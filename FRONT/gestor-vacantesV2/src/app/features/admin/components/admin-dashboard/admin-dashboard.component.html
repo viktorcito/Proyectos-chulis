@@ -1,0 +1,70 @@
+<div class="container mt-4">
+  <div class="pagetitle mb-4">
+    <h1>Panel de Administración</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+        <li class="breadcrumb-item active">Admin Dashboard</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="section dashboard">
+    <div class="row">
+      <!-- Card para Categorías -->
+      <div class="col-xxl-4 col-md-6">
+        <div class="card info-card sales-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Gestión de <span>| Categorías</span></h5>
+            <div class="d-flex align-items-center">
+              <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-primary-light">
+                <i class="bi bi-tags-fill text-primary"></i>
+              </div>
+              <div class="ps-3">
+                <p>Administra las categorías de las vacantes.</p>
+                <a routerLink="/admin/categorias" class="btn btn-sm btn-outline-primary">Ir a Categorías</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card para Empresas -->
+      <div class="col-xxl-4 col-md-6">
+        <div class="card info-card revenue-card shadow-sm">
+           <div class="card-body">
+            <h5 class="card-title">Gestión de <span>| Empresas</span></h5>
+            <div class="d-flex align-items-center">
+              <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-success-light">
+                <i class="bi bi-building text-success"></i>
+              </div>
+              <div class="ps-3">
+                 <p>Administra las empresas registradas.</p>
+                <a routerLink="/admin/empresas" class="btn btn-sm btn-outline-success">Ir a Empresas</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <!-- Card para Usuarios -->
+      <div class="col-xxl-4 col-md-6">
+        <div class="card info-card customers-card shadow-sm">
+           <div class="card-body">
+            <h5 class="card-title">Gestión de <span>| Usuarios</span></h5>
+            <div class="d-flex align-items-center">
+              <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-info-light">
+                <i class="bi bi-people-fill text-info"></i>
+              </div>
+              <div class="ps-3">
+                 <p>Visualiza y gestiona los usuarios.</p>
+                <a routerLink="/admin/usuarios" class="btn btn-sm btn-outline-info">Ir a Usuarios</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Puedes añadir más cards para otras gestiones del admin -->
+    </div>
+  </section>
+</div>
