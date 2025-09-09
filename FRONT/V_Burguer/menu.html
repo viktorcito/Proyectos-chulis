@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+
+  <link rel="shortcut icon" href="images/favicon copy.png" type="">
+
+  <title> V </title>
+
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css" />
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!--owl slider stylesheet -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" />
+
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+
+</head>
+
+<body class="sub_page">
+
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <!-- header section strats -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="menu.html">
+            <span>
+              V Burguer
+            </span>
+          </a>
+
+
+
+          <div class="navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav  mx-auto ">
+
+              <li class="nav-item active">
+                <a class="nav-link" href="menu.html">Menu <span class="sr-only">(current)</span> </a>
+              </li>
+
+            </ul>
+
+            <div class="user_option">
+
+              <!--CARRITOOO-->
+
+              <a href="#" id="cart_link" class="cart_link">
+                <i class="fas fa-shopping-cart"></i>
+              </a>
+
+              <!-- Agregar nuevo contenedor para elementos del carrito y agregarle un ID -->
+              <div id="cart_container" class="cart_items_container" style="display:none">
+                <div class="cart_items_header">
+                  <h3>Carrito</h3>
+                </div>
+                <div id="cart_items" class="cart_items">
+                  <!-- Aquí se insertarán los elementos del carrito dinámicamente -->
+                </div>
+                <div class="cart_total">
+                  <span>Precio total: </span>
+                  <span id="cart_total_price">$0</span>
+                </div>
+                <button id="empty_cart_button" class="btn btn-danger">Vaciar carrito</button>
+              </div>
+
+
+              <!--FORMULARIOOOO-->
+              <button class="button" id="form-open">Login</button>
+              <section class="home">
+                <div class="form_container">
+                  <i class="uil uil-times form_close"></i>
+                  <!-- Login From -->
+                  <div class="form login_form">
+                    <form action="#">
+                      <h2>Login</h2>
+                      <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                      </div>
+                      <div class="input_box">
+                        <input type="password" placeholder="Enter your password" minlength="8" maxlength="12"
+                          pattern="[a-z0-9]+" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide"></i>
+                      </div>
+                      <div class="option_field">
+                        <span class="checkbox">
+                          <input type="checkbox" id="check" />
+                          <label for="check">Remember me</label>
+                        </span>
+                        <a href="#" class="forgot_pw">Forgot password?</a>
+                      </div>
+                      <button type="submit" id="login-now" class="button">Login Now</button>
+                      <div class="login_signup">Don't have an account? <a href="#" id="signup">Signup</a></div>
+                    </form>
+                  </div>
+                  <!-- Signup From -->
+                  <div  class="form signup_form" >
+                    <form name="miForm" action="#" method="GET">
+                      <h2>Signup</h2>
+                      <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                      </div>
+                      <div class="input_box">
+                        <input type="password" name="campo1" placeholder="Create password" minlength="8" maxlength="12"
+                          pattern="[a-z0-9]+" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide"></i>
+                      </div>
+                      <div class="input_box">
+                        <input type="password" name="campo2" id="id2" placeholder="Confirm password" minlength="8" maxlength="12"
+                          pattern="[a-z0-9]+" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide"></i>
+                      </div>
+                      <div class="input_box">
+                        <input type="text" name="direccion" placeholder="Enter your full address" minlength="10" required />
+                        <i class="uil uil-map-marker"></i>
+                      </div>
+                      <button type="submit" id="signup-now" class="button" value="Registrarse Submit">Signup Now</button>
+                      <div class="login_signup">Already have an account? <a href="#" id="login">Login</a></div>
+                    </form>
+                  </div>
+                </div>
+              </section>
+
+
+
+
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+
+  <!-- food section -->
+
+  <section class="food_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>
+          Tu Menu
+        </h2>
+      </div>
+
+      <!--<ul id="filters_menu" class="filters_menu">
+         Aquí se insertarán los elementos de categoría dinámicamente 
+    </ul>-->
+
+      <ul class="filters_menu" id="filters_menu">
+        <li data-filter="all" class="active">All</li>
+        <li data-filter="pizza">Pizza</li>
+        <li data-filter="burguer">Burguer</li>
+        <li data-filter="pasta">Pasta</li>
+        <li data-filter="fries">Fries</li>
+      </ul>
+
+
+      <div class="filters-content">
+        <div id="items" class="row grid">
+          <!-- Aquí se insertarán los elementos del menú dinámicamente -->
+        </div>
+      </div>
+      <div class="btn-box">
+        <a href="">
+          View More
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- end food section -->
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 footer-col">
+          <div class="footer_contact">
+            <h4>
+              Contact Us
+            </h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <span>
+                  Location
+                </span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>
+                  Call +01 1234567890
+                </span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span>
+                  BurguerTop@gmail.com
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <div class="footer_detail">
+            <a href="" class="footer-logo">
+              V Burguer
+            </a>
+            <p>
+              Hamburguerseria con mas de 200 años de experiencia con el chef Viktorino se dice que el dueño sigue siendo
+              el mismo, podra ser un vampiro?
+            </p>
+            <div class="footer_social">
+              <a href="">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+              <a href="">
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+              <a href="">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="">
+                <i class="fa-brands fa-pinterest-p"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <h4>
+            Opening Hours
+          </h4>
+          <p>
+            Everyday
+          </p>
+          <p>
+            10.00 Am -10.00 Pm
+          </p>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>
+          &copy; <span id="displayYear"></span> All Rights Reserved By
+          <a href="">Free V Burguer</a><br><br>
+          &copy; <span id="displayYear"></span> Distributed By
+          <a href="" target="_blank">Viktor</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+  <!-- footer section -->
+
+
+  <script src="js/script.js"></script>
+
+  <script src="js/form.js"></script>
+
+</body>
+
+</html>

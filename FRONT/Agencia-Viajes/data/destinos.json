@@ -1,0 +1,22 @@
+[
+    {
+      "nombre": "Caribe",
+      "imagen": "Caribe.jpg",
+      "descripcion": "Disfruta de playas paradisíacas con arena blanca y aguas cristalinas."
+    },
+    {
+      "nombre": "Europa",
+      "imagen": "Europa.jpg",
+      "descripcion": "Sumérgete en la historia y la cultura de las ciudades europeas."
+    },
+    {
+      "nombre": "Sudamérica",
+      "imagen": "Sudamerica.jpg",
+      "descripcion": "Aventúrate por montañas, selvas y ciudades llenas de vida."
+    },
+    {
+      "nombre": "África",
+      "imagen": "Africa.jpg",
+      "descripcion": "Explora safaris espectaculares y paisajes únicos en el continente africano."
+    }
+  ]

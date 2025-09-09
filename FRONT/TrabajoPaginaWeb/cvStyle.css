@@ -1,0 +1,235 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  padding: 0 20%;
+}
+
+
+header{
+  display: flex;
+  
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+aside{
+  width: 30%;
+  background-color: rgb(58, 58, 160);
+  padding: 5%;
+  color: white;
+}
+
+main {
+  width: 70%;
+  background-color: rgb(230, 230, 230);
+  padding: 5%;
+}
+
+.avatar img {
+  width: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white;
+  margin-bottom: 40px;
+}
+
+.flex_contenedor{
+  display: flex;
+}
+
+.margin-titlle {
+  margin: 50px 0 20px 0;
+}
+
+.margin-icon {
+  margin-right: 10px;
+}
+
+.margin-row {
+  margin-bottom: 10px;
+}
+
+.social a{
+  width: 20%;
+  margin: 2%;
+}
+
+.social img {
+  width: 100%;
+  
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+h1 {
+  font-size: 50px;
+  color: rgb(58, 58, 160);
+}
+
+hr{
+  width: 10%;
+  background-color: slategray;
+  border-style: none;
+  height: 4px;
+  margin: 2% 0;
+}
+
+h2, section h3 {
+  color: steelblue;
+}
+
+h4{
+  margin-bottom: 1%;
+  margin: 5%;
+}
+
+.date {
+  color: blue;
+  margin-bottom: 1%;
+  font-weight: lighter;
+  margin-bottom: 1%;
+  margin: 5%;
+}
+
+ul {
+  margin-left: 3%;
+}
+
+/* Parte header */
+
+.contenedorNav {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 5vh;
+    background-color: #29323c;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+  
+
+  .contenedorNav > div {
+    padding: 20px;
+
+    color: rgb(212, 209, 209);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  #contacto {
+    flex-grow: 1;
+    text-align: right;
+  }
+
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropbtn a,
+  nav > div > a {
+    color: white;
+  }
+
+  .dropbtn a,
+  nav > div > a:hover{
+    color: orange;
+  }
+
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #29323c;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  .dropdown-content a:hover {
+    background-color: #f1f1f1;
+  }
+
+  .dropdown-content a {
+    color: orange;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .dropdown-content2 a {
+    color: rgb(65, 88, 200);
+    padding: 24px 32px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .flex_contenedor a:hover {
+    flex-grow: 1;
+    width: 100%;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    background-color: rgb(212, 209, 209);
+  }
+
+  
+  .sticky-menu {
+    position: -webkit-sticky;
+
+    position: sticky;
+    top: 0px;
+    z-index: 10;
+  }
+
+
+  @media (min-width: 400px){
+    .container {
+      display: flex;
+      padding: 0;
+    }
+
+    header{
+        display: flex;
+        
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    
+
+    .social a {
+      flex-direction: column;
+    }
+
+    .social a [href]::after {
+      content: attr(href);
+      color: white;
+      text-decoration: none;
+      /* esto lo que hace o deberia de hacer es cuando le das a impresion salen
+      los enlaces y se quitan los logos*/
+    }
+
+
+  }
+
+  @media (min-width: 1200px){
+    .container {
+      display: flex;
+      padding: 0 10%;
+    }
+  }

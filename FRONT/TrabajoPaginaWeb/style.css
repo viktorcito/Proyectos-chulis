@@ -1,0 +1,711 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/*PARTE GLOBAL DEL PROGRAMA*/
+
+html{
+    font-size: 10px;
+    font-family: 'Montserrat', sans-serif;
+}
+a{
+    text-decoration: none;
+}
+.container{
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+
+    grid-template-rows: auto;
+    grid-template-columns: auto;
+    grid-template-areas:
+  "head"
+  "main"
+  "foot";
+}
+
+img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+p{
+    color: black;
+    font-size: 1.4rem;
+    margin-top: 5px;
+    line-height: 2.5rem;
+    font-weight: 300px;
+    letter-spacing: .05rem;
+}
+.section-title{
+    font-size: 4rem;
+    font-weight: 300;
+    color: black;
+    margin-bottom: 10px;
+    letter-spacing: .2rem;
+    text-align: center;
+}
+
+.section-title span{
+    color: orange;
+}
+
+.cta{
+    display: inline-block;
+    padding: 10px 30px;
+    color: orange;
+    background-color: transparent;
+    border: 2px solid orange;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: .1rem;
+    margin-top: 30px;
+    transition: .3s ease;
+    transition-property: background-color, color;
+}
+
+.cta:hover {
+    color: white;
+    background-color: orange;
+}
+
+.brand h1 {
+    font-size: 3rem; 
+    color: white;
+}
+.brand h1 span {
+    color: orange;
+}
+
+
+/*PARTE HEADER*/
+
+
+header{
+    grid-area: head;
+    /* position: fixed;
+    width: 100%; CON ESTO DEBERIA DE QUEDARSE FIJO PERO NO SE QUEDA */
+}
+
+
+
+.contenedorNav {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 5vh;
+    background-color: #29323c;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+  
+
+  .contenedorNav > div {
+    padding: 20px;
+
+    color: rgb(212, 209, 209);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  #contacto {
+    flex-grow: 1;
+    text-align: right;
+  }
+
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropbtn a,
+  nav > div > a {
+    color: white;
+  }
+
+  .dropbtn a,
+  nav > div > a:hover{
+    color: orange;
+  }
+
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #29323c;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  .dropdown-content a:hover {
+    background-color: #f1f1f1;
+  }
+
+  .dropdown-content a {
+    color: orange;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .dropdown-content2 a {
+    color: rgb(65, 88, 200);
+    padding: 24px 32px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .flex_contenedor a:hover {
+    flex-grow: 1;
+    width: 100%;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    background-color: rgb(212, 209, 209);
+  }
+
+  
+  .sticky-menu {
+    position: -webkit-sticky;
+
+    position: sticky;
+    top: 0px;
+    z-index: 10;
+  }
+
+
+
+
+/*PARTE HERO/MAIN*/
+
+
+main {
+    grid-area: main;
+}
+
+
+#hero {
+    background-image: url(img/Mejor\ calidad\ aun.jpg);
+    background-size: cover;
+    background-position: top center;
+    position: relative;
+}
+#hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    opacity: .2;
+    z-index: -1;
+}
+#hero .hero{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 50px;
+    justify-content: flex-start;
+}
+#hero h1{
+    display: block;
+    width: fit-content;
+    font-size: 4rem;
+    position: relative;
+    color: transparent;
+    animation: text_reveal .5s ease forwards;
+    animation-delay: 1ss;
+}
+#hero h1:nth-child(1) {
+    animation-delay: 1s;
+}
+#hero h1:nth-child(2) {
+    animation-delay: 2s;
+}
+#hero h1:nth-child(3) {
+    animation: text_reveal_name .5s ease forwards;
+    animation-delay: 3s;
+}
+#hero h1 span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background-color: orange;
+    animation: text_reveal_box 1s ease;
+    animation-delay: .5s;
+}
+#hero h1:nth-child(1) span {
+    animation-delay: .5s;
+}
+#hero h1:nth-child(2) span {
+    animation-delay: 1.5s;
+}
+#hero h1:nth-child(3) span {
+    animation-delay: 2.5s;
+}
+
+
+/*PARTE TechRevolution*/
+
+#TechRevolutions .TechRevolutions{
+    flex-direction: column;
+    text-align: center;
+    
+    margin: 0 auto;
+    padding: 100px;
+}
+
+
+#TechRevolutions .TechRevolution-botton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+#TechRevolutions .TechRevolution-item{
+    flex-basis: 80%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px;
+    border-radius: 10px;
+    background-image: url(img/tecnologia-cambio-futuro-humano.jpg);
+    background-size: cover;
+    margin: 10px 5%;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+#TechRevolutions .TechRevolution-item::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background-color: linear-gradient(60deg, #29323c 0%, #485563 100%);
+    opacity: .8;
+    z-index: -1;
+}
+
+#TechRevolutions .TechRevolution-botton .icon{
+    height: 80px;
+    width: 80px;
+    margin-bottom: 20px;
+}
+
+
+#TechRevolutions .TechRevolution-item h2 {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+#TechRevolutions .TechRevolution-item p {
+    color: white;
+    text-align: left;
+}
+#TechRevolutions .TechRevolution-item ul {
+    color: white;
+    text-align: left;
+    margin: 5%;
+    padding: 2%;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/*PARTE PROYECTOS*/
+
+#proyectos .proyectos {
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 0;
+}
+
+#proyectos .proyectos-header h1 {
+    margin-bottom: 50px;
+}
+
+#proyectos .all-proyectos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#proyectos .proyecto-item{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 80%;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+#proyectos .proyecto-info{
+    padding: 30px;
+    flex-basis: 50%;
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
+    color:white ;
+}
+#proyectos .proyecto-info h1{
+    font-size: 4rem;
+    font-weight: 500;
+}
+#proyectos .proyecto-info h2{
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-top: 10px;
+}
+#proyectos .proyecto-info p {
+    color: white;
+}
+#proyectos .proyecto-img{
+    flex-basis: 50%;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+#proyectos .proyecto-img:after{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
+    opacity: .7;
+}
+#proyectos .proyecto-img img{
+    transition: .3s ease transform;
+}
+
+#proyectos .proyecto-item:hover .proyecto-img img{
+    transform: scale(1.1);
+}
+
+/*PARTE CREADOR*/
+
+#creador .creador{
+    flex-direction: column-reverse;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px;
+}
+#creador .col-left{
+    width: 350px;
+    height: 460px;
+}
+
+#creador .col-right{
+    width: 100%;
+}
+
+#creador .col-right h2{
+    font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: .2rem;
+    margin-bottom: 10px;
+}
+
+#creador .col-right p {
+    margin-bottom: 20px;
+}
+
+#creador .col-right .cta {
+    color: black;
+    margin-bottom: 50px;
+    padding: 10px 20px;
+    font-size: 2rem;
+}
+#creador .col-left .creador-img{
+    height: 100%;
+    width: 100%;
+    position: relative;
+    border: 10px solid white;
+}
+
+#creador .col-left .creador-img::after{
+    content: '';
+    position: absolute;
+    left: -33px;
+    top: 19px;
+    height: 98%;
+    width: 98%;
+    width: 98%;
+    border: 7px solid orange;
+    z-index: -1;
+}
+
+/*PARTE REFERENTES*/
+
+
+#referente .referente{
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#referente .referente-items{
+    width: 400px;
+}
+
+#referente .referente-item{
+    width: 80%;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    padding: 30px;
+    margin: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 0px 18px 0 #485563;
+    transition: .3s ease box-shadow;
+}
+
+#referente .referente-item:hover{
+    box-shadow: 0px 0px 5px 0 #485563;
+}
+
+#referente .icon{
+    width: 70px;
+    margin: 0 auto;
+    margin-bottom: 10px;
+}
+
+#referente .referente-info h1{
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+#referente .referente-info p{
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 2rem;
+}
+
+/*PARTE Footer*/
+
+footer {
+    grid-area: foot;
+}
+
+
+#footer{
+    background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
+}
+
+#footer .footer {
+    min-height: 200px;
+    flex-direction: column;
+    padding-top: 50px;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+#footer h2 {
+    color: white;
+    font-weight: 500;
+    font-size: 1.8rem;
+    letter-spacing: .1rem;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#footer p{
+    color: white;
+    font-size: 1.3rem;
+}
+
+
+
+
+@keyframes text_reveal_box{
+    50%{
+        width: 100%;
+        left: 0;
+    }
+    100%{
+        width: 0;
+        left: 100%;
+    }
+}
+
+@keyframes text_reveal{
+    100%{
+        color: white;
+    }
+}
+
+@keyframes text_reveal_name{
+    100%{
+        color: orange;
+        font-weight: 500;
+    }
+}
+
+@media (min-width: 1200px){
+    .container{
+        min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+
+        grid-template-areas:
+  "head"
+  "main"
+  "foot";
+    }
+
+
+    header{
+        grid-area: head;
+    }
+
+    main{
+        grid-area: main;
+    }
+    footer {
+        grid-area: foot;
+    }
+
+
+    /*#TechRevolutions .TechRevolution-bottom .TechRevolution-item{
+        flex-basis: 22%;
+        margin: 1.5%;
+    }   Me estan dando algun tipo de problemas los felx basics y flex direccion row no se si se debe
+    algun tipo de restricciones de la maqueta grid porque deberian de machacarse la verdad, queria poner
+    de otro modo organizado en formatos deskot y algunos apartados otras si funcionan como laa de proyectos */
+
+}
+
+@media (min-width: 720px){
+    .container{
+        min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+
+        grid-template-areas:
+  "head"
+  "main"
+  "foot";
+    }
+
+    header{
+        grid-area: head;
+        position: sticky;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+    main{
+        grid-area: main;
+    }
+    footer {
+        grid-area: foot;
+    }
+
+    
+
+    .cta {
+        font-size: 2.5rem;
+        padding: 20px 60px;
+    }
+
+    h1.section-title{
+        font-size: 6rem;
+    }
+    #hero h1 {
+        font-size: 7rem;
+    }
+   /* #TechRevolutions .TechRevolution-botton .TechRevolution-item{
+        flex-basis: 45%;
+        margin: 2.5%;
+    } No puedo dividir TechRevolutions creo que por la maquta grid, la img de creador tambien me esta danto problemas*/
+#proyectos .proyecto-item{
+    flex-direction: row;
+    
+}
+#proyectos .proyecto-item:nth-child(even){
+    flex-direction: row-reverse;
+}
+#proyectos .all-proyectos .proyecto-info{
+    height: 100%;
+}
+#proyectos .all-proyectos .proyecto-info{
+    height: 100%;
+}
+
+#proyectos .proyecto-item{
+    height: 400px;
+    margin: 0;
+    width: 100%;
+    border-radius: 0
+}
+
+
+#creador .col-left .creador-img{
+
+    right: -300px;
+}
+
+
+
+}
+
+
+
+@media (min-width: 400px){
+    .container{
+        min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+
+        grid-template-areas:
+  "head"
+  "main"
+  "foot";
+    }
+
+    header{
+        grid-area: head;
+    }
+
+    main{
+        grid-area: main;
+    }
+    footer {
+        grid-area: foot;
+    }
+
+}
+
+
